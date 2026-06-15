@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ankit Biswas, Senior Frontend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg2: #f7f8ff;
+      --bg3: #eef0fb;
+      --accent: #021980;
+      --accent2: #021980;
+      --text: #000000;
+      --muted: #5b5f73;
+      --border: rgba(2,25,128,0.12);
+      --card: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: flex-end;
+      padding: 1.25rem 4rem;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1.05rem; font-weight: 800; letter-spacing: 0.05em;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.25rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 7rem 2rem 4rem;
+      background: var(--bg);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(2,25,128,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(2,25,128,0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+    }
+    .hero-content { position: relative; text-align: center; max-width: 760px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 100px; padding: 0.4rem 1rem;
+      font-size: 0.75rem; font-weight: 600; color: var(--accent);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.75rem;
+    }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+    .hero-name {
+      font-size: clamp(2.75rem, 7vw, 5.5rem);
+      font-weight: 800; line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+    .hero-title {
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      color: var(--accent); font-weight: 500; margin-bottom: 1.5rem;
+      font-family: 'Fira Code', monospace;
+    }
+    .hero-bio {
+      font-size: 1.05rem; color: var(--muted); max-width: 600px;
+      margin: 0 auto 2.5rem; line-height: 1.8;
+    }
+    .hero-contacts {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      justify-content: center; margin-bottom: 2.5rem;
+    }
+    .contact-pill {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 100px; padding: 0.55rem 1.25rem;
+      font-size: 0.85rem; color: var(--text); text-decoration: none;
+      transition: all 0.25s;
+    }
+    .contact-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent);
+      color: #fff; padding: 0.95rem 2.4rem; border-radius: 100px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: all 0.25s;
+    }
+    .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(2,25,128,0.25); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Fira Code', monospace; font-size: 0.78rem;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em;
+      margin-bottom: 0.75rem; font-weight: 600;
+    }
+    .section-label::before { content: '//'; color: var(--accent); opacity: 0.5; }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800;
+      margin-bottom: 3rem; color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .section-title span { color: var(--accent); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--bg2); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem;
+      transition: all 0.25s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 16px 32px rgba(2,25,128,0.06); }
+    .skill-card-header {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .skill-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; filter: grayscale(1) brightness(10);
+    }
+    .skill-card-header h3 { font-size: 0.82rem; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.06em; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.3rem 0.7rem;
+      font-size: 0.8rem; color: var(--text); font-family: 'Fira Code', monospace;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 2px; background: var(--border);
+    }
+    .timeline-item { position: relative; margin-bottom: 2.5rem; }
+    .timeline-dot {
+      position: absolute; left: -2.45rem; top: 0.3rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+    }
+    .timeline-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.75rem;
+      transition: all 0.25s;
+    }
+    .timeline-card:hover { border-color: var(--accent); transform: translateX(4px); }
+    .timeline-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .timeline-role { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .timeline-period {
+      font-family: 'Fira Code', monospace; font-size: 0.76rem;
+      color: var(--accent); background: var(--bg2);
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 0.25rem 0.75rem;
+    }
+    .timeline-org { font-size: 0.9rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+    .timeline-tasks { list-style: none; }
+    .timeline-tasks li {
+      position: relative; padding-left: 1.2rem;
+      color: var(--muted); font-size: 0.9rem; margin-bottom: 0.5rem; line-height: 1.6;
+    }
+    .timeline-tasks li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg2); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.75rem;
+      transition: all 0.25s; position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent);
+      transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+    }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(2,25,128,0.08); }
+    .project-name { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .stack-tag {
+      font-family: 'Fira Code', monospace; font-size: 0.72rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      color: var(--accent); border-radius: 4px; padding: 0.2rem 0.6rem;
+    }
+    .project-tasks { list-style: none; margin-bottom: 1.25rem; }
+    .project-tasks li {
+      position: relative; padding-left: 1.2rem;
+      color: var(--muted); font-size: 0.875rem; margin-bottom: 0.4rem;
+    }
+    .project-tasks li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--accent); text-decoration: none; font-size: 0.85rem;
+      font-weight: 600; transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.7rem; }
+
+    /* ── ACHIEVEMENTS ── */
+    .achievements-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+    .award-card {
+      flex: 1; min-width: 180px;
+      background: var(--bg2);
+      border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem;
+      text-align: center; transition: all 0.25s;
+    }
+    .award-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .award-year { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+    .award-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* ── CERTIFICATIONS ── */
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; }
+    .cert-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.875rem 1rem; transition: all 0.25s;
+    }
+    .cert-item:hover { border-color: var(--accent); transform: translateX(4px); }
+    .cert-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .cert-text { font-size: 0.85rem; color: var(--muted); }
+    .cert-text strong { color: var(--text); }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--bg2); }
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem; transition: all 0.25s;
+    }
+    .edu-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .edu-degree { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+    .edu-school { font-size: 0.85rem; color: var(--accent); }
+    .edu-year { font-family: 'Fira Code', monospace; font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
+
+    /* ── EXTRAS ── */
+    .extras-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .extra-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem; text-align: center; transition: all 0.25s;
+    }
+    .extra-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .extra-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .extra-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
+    .extra-value { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+      background: var(--bg);
+    }
+    footer span { color: var(--accent); font-weight: 600; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══════════════ TABLET: 992px ══════════════ */
+    @media (max-width: 992px) {
+      nav { padding: 1.1rem 2.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .nav-links a { font-size: 0.75rem; }
+      section { padding: 5rem 1.75rem; }
+      .hero-bio { font-size: 1rem; }
+      .timeline { padding-left: 1.5rem; }
+      .timeline-dot { left: -1.95rem; }
+      .skills-grid, .projects-grid, .edu-grid { gap: 1rem; }
+      .award-card { min-width: 150px; }
+    }
+
+    /* ══════════════ MOBILE: 575px ══════════════ */
+    @media (max-width: 575px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      #hero { padding: 6rem 1.25rem 3rem; min-height: 90vh; }
+      .hero-name { font-size: clamp(2.25rem, 12vw, 3rem); }
+      .hero-title { font-size: 0.85rem; }
+      .hero-bio { font-size: 0.92rem; margin-bottom: 2rem; }
+      .hero-contacts { gap: 0.5rem; }
+      .contact-pill { font-size: 0.78rem; padding: 0.5rem 1rem; }
+      .hero-cta { width: 100%; justify-content: center; padding: 0.9rem 1.5rem; }
+
+      section { padding: 3.5rem 1.25rem; }
+      .section-title { font-size: 1.6rem; margin-bottom: 2rem; }
+
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-card { padding: 1.25rem; }
+
+      .timeline { padding-left: 1.25rem; }
+      .timeline-dot { left: -1.7rem; width: 10px; height: 10px; }
+      .timeline-card { padding: 1.25rem; }
+      .timeline-header { flex-direction: column; align-items: flex-start; }
+      .timeline-role { font-size: 1rem; }
+
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card { padding: 1.25rem; }
+
+      .achievements-row { gap: 0.6rem; }
+      .award-card { min-width: 100%; padding: 1.1rem; }
+
+      .certs-grid { grid-template-columns: 1fr; }
+
+      .edu-grid { grid-template-columns: 1fr; }
+
+      .extras-grid { grid-template-columns: repeat(2, 1fr); }
+
+      footer { padding: 2rem 1.25rem; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for opportunities</div>
+    <h1 class="hero-name">Ankit Biswas</h1>
+    <p class="hero-title">&lt;Senior Frontend Developer /&gt;</p>
+    <p class="hero-bio">
+      7+ years crafting scalable, responsive, and performance-optimized web applications using React, Next.js, and modern CSS frameworks. Expert in component architecture, UI optimization, and CMS integrations.
+    </p>
+    <div class="hero-contacts">
+      <a class="contact-pill" href="mailto:ankitbiswas03@gmail.com">
+        📧 ankitbiswas03@gmail.com
+      </a>
+      <a class="contact-pill" href="tel:+918100429030">
+        📱 +91-8100429030
+      </a>
+      <span class="contact-pill">
+        📍 Madhyamgram, Kolkata
+      </span>
+    </div>
+    <a href="#projects" class="hero-cta">View My Work →</a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Technical Skills</div>
+    <h2 class="section-title">What I <span>Build With</span></h2>
+    <div class="skills-grid fade-in">
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-icon">🌐</div>
+          <h3>Frontend</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-icon">⚛️</div>
+          <h3>Frameworks</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">React JS</span>
+          <span class="skill-tag">Hooks</span>
+          <span class="skill-tag">Components</span>
+          <span class="skill-tag">JSX</span>
+          <span class="skill-tag">Next.js</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-icon">🎨</div>
+          <h3>Styling</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">Bootstrap</span>
+          <span class="skill-tag">SASS</span>
+          <span class="skill-tag">LESS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-icon">🔧</div>
+          <h3>Tools</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Photoshop</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-icon">🏗️</div>
+          <h3>CMS & Builders</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Builder.io</span>
+          <span class="skill-tag">Webflow</span>
+          <span class="skill-tag">WordPress</span>
+          <span class="skill-tag">Elementor</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header">
+          <div class="skill-icon">🔗</div>
+          <h3>Others</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">REST API</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Responsive Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title">My <span>Experience</span></h2>
+    <div class="timeline">
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Senior Web Designer</div>
+            <div class="timeline-period">Apr 2020, Present</div>
+          </div>
+          <div class="timeline-org">🏢 CodeClouds</div>
+          <ul class="timeline-tasks">
+            <li>Worked on designing websites as per PSD mockups with pixel-perfect accuracy.</li>
+            <li>Enhanced UI consistency by resolving styling issues and optimizing reusable component styles across React-based applications.</li>
+            <li>Developed responsive marketing pages using Builder.io, Webflow, and WordPress integrated with modern frontend workflows.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Web Developer</div>
+            <div class="timeline-period">Apr 2019, Mar 2020</div>
+          </div>
+          <div class="timeline-org">🏢 WebGuru Infosystems Pvt. Ltd.</div>
+          <ul class="timeline-tasks">
+            <li>Designing websites as per PSD and developing them in WordPress.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <div class="timeline-role">Web Designer</div>
+            <div class="timeline-period">Jan 2018, Mar 2019</div>
+          </div>
+          <div class="timeline-org">🏢 Eclick Softwares and Solutions Pvt Ltd</div>
+          <ul class="timeline-tasks">
+            <li>Designing websites as per mockup, PSD to HTML conversion.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Featured Work</div>
+    <h2 class="section-title">Recent <span>Projects</span></h2>
+    <div class="projects-grid">
+
+      <div class="project-card fade-in">
+        <div class="project-name">MoreSurveys</div>
+        <div class="project-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Node</span>
+          <span class="stack-tag">Bootstrap 5.3</span>
+        </div>
+        <ul class="project-tasks">
+          <li>Improved UI consistency by refactoring Tailwind utility classes.</li>
+        </ul>
+        <a href="https://moresurveys.com/" target="_blank" class="project-link">
+          Visit Site →
+        </a>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-name">Essex Brownell</div>
+        <div class="project-stack">
+          <span class="stack-tag">Next.js</span>
+          <span class="stack-tag">Node</span>
+          <span class="stack-tag">Tailwind</span>
+        </div>
+        <ul class="project-tasks">
+          <li>Improved UI consistency and maintainability by refactoring Tailwind CSS utility classes across components.</li>
+          <li>Designed pages using Builder.io.</li>
+        </ul>
+        <a href="https://www.essexbrownell.com/" target="_blank" class="project-link">
+          Visit Site →
+        </a>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-name">Purenet Cable</div>
+        <div class="project-stack">
+          <span class="stack-tag">Next.js</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Node</span>
+          <span class="stack-tag">Tailwind</span>
+        </div>
+        <ul class="project-tasks">
+          <li>Designed and implemented reusable components promoting modular architecture.</li>
+          <li>Utilized Tailwind CSS for responsive layouts.</li>
+          <li>Built dynamic landing pages using Builder.io.</li>
+        </ul>
+        <a href="https://purenetcable.com/" target="_blank" class="project-link">
+          Visit Site →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <div class="section-label">Recognition</div>
+    <h2 class="section-title">Awards & <span>Achievements</span></h2>
+    <div class="achievements-row fade-in">
+      <div class="award-card">
+        <div class="award-year">2021</div>
+        <div class="award-label">Outstanding Performance<br/>in Frontend Development</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2022</div>
+        <div class="award-label">Outstanding Performance<br/>in Frontend Development</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2023</div>
+        <div class="award-label">Outstanding Performance<br/>in Frontend Development</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2025</div>
+        <div class="award-label">Outstanding Performance<br/>in Frontend Development</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:3rem;">Certifications</div>
+    <h3 style="font-size:1.4rem;font-weight:700;color:var(--text);margin-bottom:1.5rem;">Continuous <span style="color:var(--accent);">Learning</span></h3>
+    <div class="certs-grid fade-in">
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>React JS Training</strong>, Aptech Learning</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Complete JavaScript 2025</strong>, Udemy</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Advanced CSS & Sass</strong>, Udemy</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Bootstrap 5 from Scratch</strong>, Udemy</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Complete jQuery Course</strong>, Udemy</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Adobe Photoshop CC Advanced</strong>, Udemy</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>LESS Beginner Crash Course</strong>, Udemy</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Professional Advanced Web Design</strong>, iMagic</div></div>
+      <div class="cert-item"><div class="cert-dot"></div><div class="cert-text"><strong>Web Designing Training</strong>, Karmick Solutions</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">My <span>Education</span></h2>
+    <div class="edu-grid fade-in">
+      <div class="edu-card">
+        <div class="edu-degree">B.Tech</div>
+        <div class="edu-school">West Bengal University of Technology</div>
+        <div class="edu-year">2014</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Higher Secondary</div>
+        <div class="edu-school">WBCHSE</div>
+        <div class="edu-year">2010</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Madhyamik</div>
+        <div class="edu-school">WBBSE</div>
+        <div class="edu-year">2008</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXTRAS -->
+<section id="extras">
+  <div class="container">
+    <div class="section-label">Personal</div>
+    <h2 class="section-title">Beyond <span>Code</span></h2>
+    <div class="extras-grid fade-in">
+      <div class="extra-card">
+        <div class="extra-icon">🌐</div>
+        <div class="extra-label">Languages</div>
+        <div class="extra-value">Bengali · Hindi · English</div>
+      </div>
+      <div class="extra-card">
+        <div class="extra-icon">💡</div>
+        <div class="extra-label">Interests</div>
+        <div class="extra-value">Web Tech · UI/UX Experiments</div>
+      </div>
+      <div class="extra-card">
+        <div class="extra-icon">📚</div>
+        <div class="extra-label">Hobbies</div>
+        <div class="extra-value">Reading Books</div>
+      </div>
+      <div class="extra-card">
+        <div class="extra-icon">📍</div>
+        <div class="extra-label">Location</div>
+        <div class="extra-value">Madhyamgram, Kolkata</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg2); text-align:center;">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Get In Touch</div>
+    <h2 class="section-title" style="text-align:center;">Let's <span>Work Together</span></h2>
+    <p style="color:var(--muted); max-width:500px; margin:0 auto 2rem; font-size:1rem;">
+      Open to new opportunities
+    </p>
+    <a href="mailto:ankitbiswas03@gmail.com" class="hero-cta">
+      📧 ankitbiswas03@gmail.com
+    </a>
+    <div style="margin-top:1.5rem;">
+      <a href="tel:+918100429030" class="contact-pill" style="display:inline-flex; margin:0 auto;">
+        📱 +91-8100429030
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Crafted with ❤️ · <span>Ankit Biswas</span> · Senior Frontend Developer · Kolkata, India
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
